@@ -1,0 +1,7 @@
+# Copia este archivo como application-local.yml y reemplaza los valores.
+# application-local.yml está en .gitignore y NO se sube al repositorio.
+
+spring:
+  data:
+    mongodb:
+      uri: mongodb+srv://TU_USUARIO:TU_PASSWORD@cluster0.xxxxx.mongodb.net/geoagro?retryWrites=true&w=majority&appName=Cluster0
