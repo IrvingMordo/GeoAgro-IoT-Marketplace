@@ -18,24 +18,24 @@
 
 ---
 
-## 📋 Descripción General
+## Descripción General
 
 **GeoAgro IoT & Marketplace** es una solución tecnológica integral diseñada para modernizar la agricultura y empoderar a los productores locales. Combina la ingesta de telemetría de sensores de campo en tiempo real con una plataforma de comercio electrónico directo, eliminando intermediarios innecesarios y fomentando un modelo de negocio sostenible y transparente.
 
 ---
 
-## 🚀 Características Principales
+## Características Principales
 
-* **📡 Telemetría IoT en Tiempo Real:** Ingesta y almacenamiento eficiente de lecturas de sensores de campo (humedad, temperatura, pH del suelo) en base de datos documental.
-* **🚨 Motor de Alertas Inteligente:** Un scheduler interno analiza automáticamente las métricas críticas del cultivo y genera alertas automáticas si se detectan anomalías.
-* **⚡ Server-Sent Events (SSE):** Las alertas de campo se transmiten de inmediato al frontend del usuario en tiempo real sin necesidad de polling repetitivo.
-* **🗺️ Mapa Interactivo e Interfaz Angular:** Panel de control responsivo con mapa interactivo (Leaflet) para geolocalizar parcelas agrícolas y monitorear sensores en vivo.
-* **🛒 Marketplace de Comercio Justo:** Catálogo de productos agrícolas dinámico con soporte CRUD completo para la compra y venta directa entre productores y clientes.
-* **🔒 Seguridad Robusta con JWT:** Autenticación de usuarios y protección de rutas críticas de negocio mediante JSON Web Tokens (JWT) y Spring Security.
+* **Telemetría IoT en Tiempo Real:** Ingesta y almacenamiento eficiente de lecturas de sensores de campo (humedad, temperatura, pH del suelo) en base de datos documental.
+* **Motor de Alertas Inteligente:** Un scheduler interno analiza automáticamente las métricas críticas del cultivo y genera alertas automáticas si se detectan anomalías.
+* **Server-Sent Events (SSE):** Las alertas de campo se transmiten de inmediato al frontend del usuario en tiempo real sin necesidad de polling repetitivo.
+* **Mapa Interactivo e Interfaz Angular:** Panel de control responsivo con mapa interactivo (Leaflet) para geolocalizar parcelas agrícolas y monitorear sensores en vivo.
+* **Marketplace de Comercio Justo:** Catálogo de productos agrícolas dinámico con soporte CRUD completo para la compra y venta directa entre productores y clientes.
+* **Seguridad Robusta con JWT:** Autenticación de usuarios y protección de rutas críticas de negocio mediante JSON Web Tokens (JWT) y Spring Security.
 
 ---
 
-## 📐 Arquitectura de la Plataforma
+## Arquitectura de la Plataforma
 
 El siguiente diagrama ilustra el flujo de datos desde la ingesta de telemetría en campo hasta la visualización reactiva del usuario final:
 
@@ -66,31 +66,31 @@ graph TD
         FE[Panel Dashboard / Leaflet Map]:::frontend
     end
 
-    S -->|1. Envía JSON de Telemetría via POST| BE
-    BE -->|2. Guarda lectura| DB
-    Job -->|3. Consulta lecturas críticas cada 30s| DB
-    Job -->|4. Detecta sequías e inserta alarma| DB
-    Job -->|5. Transmite alertas en tiempo real| SSE
-    SSE -->|6. Server-Sent Events (SSE)| FE
-    FE -->|7. Muestra alertas y actualiza estado| FE
+    S -->|"1. Envía JSON de Telemetría via POST"| BE
+    BE -->|"2. Guarda lectura"| DB
+    Job -->|"3. Consulta lecturas críticas cada 30s"| DB
+    Job -->|"4. Detecta sequías e inserta alarma"| DB
+    Job -->|"5. Transmite alertas en tiempo real"| SSE
+    SSE -->|"6. Server-Sent Events (SSE)"| FE
+    FE -->|"7. Muestra alertas y actualiza estado"| FE
 ```
 
 ---
 
-## 🛠️ Requisitos Previos
+## Requisitos Previos
 
 Asegúrate de tener instalado lo siguiente en tu entorno local:
-* ☕ [Java Development Kit (JDK) 17+](https://adoptium.net/temurin/releases/?version=17)
-* 📦 [Apache Maven 3.9+](https://maven.apache.org/download.cgi)
-* 🟢 [Node.js 18+](https://nodejs.org/) y `npm`
-* ☁️ Cuenta en [MongoDB Atlas](https://www.mongodb.com/cloud/atlas/register) (o MongoDB Community Server instalado localmente)
+* [Java Development Kit (JDK) 17+](https://adoptium.net/temurin/releases/?version=17)
+* [Apache Maven 3.9+](https://maven.apache.org/download.cgi)
+* [Node.js 18+](https://nodejs.org/) y `npm`
+* Cuenta en [MongoDB Atlas](https://www.mongodb.com/cloud/atlas/register) (o MongoDB Community Server instalado localmente)
 
 ---
 
-## ⚙️ Configuración del Backend (Puerto 8080)
+## Configuración del Backend (Puerto 8080)
 
 <details>
-<summary>🔑 Configurar Base de Datos MongoDB Atlas (Paso a Paso)</summary>
+<summary>Configurar Base de Datos MongoDB Atlas (Paso a Paso)</summary>
 
 Atlas ofrece un cluster **M0 Free** sin costo (512 MB de almacenamiento ideal para desarrollo). Sigue estos pasos para configurarlo:
 
@@ -135,7 +135,7 @@ Crea un archivo `.env` en la raíz del proyecto (junto a `pom.xml`) siguiendo es
 MONGODB_URI=mongodb+srv://geoagro_user:TU_PASSWORD@cluster0.xxxxx.mongodb.net/geoagro?retryWrites=true&w=majority&appName=Cluster0
 ```
 
-> 💡 **Nota:** Si no deseas usar variables de entorno globales, puedes copiar el archivo de configuración local y editarlo directamente:
+> **Nota:** Si no deseas usar variables de entorno globales, puedes copiar el archivo de configuración local y editarlo directamente:
 > ```bash
 > cp src/main/resources/application-local.yml.example src/main/resources/application-local.yml
 > # Edita application-local.yml con tus datos y corre con:
@@ -152,20 +152,20 @@ El backend se levantará en `http://localhost:8080`.
 
 ---
 
-## 📡 API Endpoints Principales
+## API Endpoints Principales
 
 | Método | Ruta | Autenticación | Descripción |
 | :--- | :--- | :---: | :--- |
-| **POST** | `/api/v1/auth/register` | Pública 🔓 | Registro de nuevos usuarios |
-| **POST** | `/api/v1/auth/login` | Pública 🔓 | Inicio de sesión (Retorna token JWT) |
-| **POST** | `/api/v1/telemetry` | Pública 🔓 | Ingesta de lecturas de sensores IoT |
-| **GET** | `/api/v1/alerts/stream` | Pública 🔓 | Stream SSE para alertas en tiempo real |
-| **GET** | `/api/v1/alerts` | Pública 🔓 | Obtiene el historial completo de alertas |
-| **GET** | `/api/v1/dashboard/stats` | Pública 🔓 | Estadísticas en tiempo real del panel |
-| **GET** | `/api/v1/products` | Pública 🔓 | Listado del catálogo de productos |
-| **POST** | `/api/v1/products` | Protegida 🔒 | Publicación de un nuevo producto (JWT) |
-| **PUT** | `/api/v1/products/{id}` | Protegida 🔒 | Actualización de datos del producto (JWT) |
-| **DELETE**| `/api/v1/products/{id}` | Protegida 🔒 | Eliminación de producto del catálogo (JWT) |
+| **POST** | `/api/v1/auth/register` | Pública | Registro de nuevos usuarios |
+| **POST** | `/api/v1/auth/login` | Pública | Inicio de sesión (Retorna token JWT) |
+| **POST** | `/api/v1/telemetry` | Pública | Ingesta de lecturas de sensores IoT |
+| **GET** | `/api/v1/alerts/stream` | Pública | Stream SSE para alertas en tiempo real |
+| **GET** | `/api/v1/alerts` | Pública | Obtiene el historial completo de alertas |
+| **GET** | `/api/v1/dashboard/stats` | Pública | Estadísticas en tiempo real del panel |
+| **GET** | `/api/v1/products` | Pública | Listado del catálogo de productos |
+| **POST** | `/api/v1/products` | Protegida | Publicación de un nuevo producto (JWT) |
+| **PUT** | `/api/v1/products/{id}` | Protegida | Actualización de datos del producto (JWT) |
+| **DELETE**| `/api/v1/products/{id}` | Protegida | Eliminación de producto del catálogo (JWT) |
 
 ### Simular Telemetría (Prueba)
 
@@ -190,7 +190,7 @@ curl -X POST http://localhost:8080/api/v1/telemetry \
 
 ---
 
-## 💻 Configuración del Frontend (Puerto 4200)
+## Configuración del Frontend (Puerto 4200)
 
 El frontend está desarrollado sobre **Angular** e implementa estilos estilizados con **TailwindCSS**.
 
@@ -202,7 +202,7 @@ npm start
 
 Abre `http://localhost:4200` en tu navegador.
 
-### 🔑 Credenciales de Demostración
+### Credenciales de Demostración
 
 Al iniciarse por primera vez, el backend crea de manera automática los siguientes datos de prueba:
 
@@ -215,7 +215,7 @@ Inicia sesión a través de la interfaz de usuario en la sección de login (`/lo
 
 ---
 
-## 📂 Estructura del Proyecto
+## Estructura del Proyecto
 
 ```text
 ├── src/main/java/com/geoagro/app/   # Backend (Spring Boot 3)
@@ -236,6 +236,6 @@ Inicia sesión a través de la interfaz de usuario en la sección de login (`/lo
 
 ---
 
-## 👥 Contribuciones y Licencia
+## Contribuciones y Licencia
 
 Este proyecto está bajo la Licencia MIT. Las contribuciones son bienvenidas para mejorar las funcionalidades de análisis agrícola y herramientas de comercio justo.
